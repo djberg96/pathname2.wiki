@@ -37,9 +37,9 @@
   All forward slashes are converted to backslashes for Pathname objects.
 
 ## Differences between Unix and Windows
-  If your pathname consists solely of ".", or "..", the return
-  value for Pathname#clean will be different. On Win32, "\\" is returned,
-  while on Unix "." is returned.  I consider this an extreme edge case and
+  If your pathname consists solely of `"."`, or `".."`, the return
+  value for Pathname#clean will be different. On Win32, `"\\"` is returned,
+  while on Unix `"."` is returned.  I consider this an extreme edge case and
   will not worry myself with it.
 
 ## Differences between Pathname in the standard library and this version
@@ -55,12 +55,12 @@
   * It uses a facade for all File and Dir methods, as well as most FileUtils
     methods.
   * Pathname#clean works slightly differently.  In the stdlib version,
-    Pathname#clean("../a") returns "../a".  In this version, it returns "a".
-    This affects other methods, such as Pathname#relative_path_from.
+    `Pathname#clean("../a")` returns `"../a"`.  In this version, it returns `"a"`.
+    This affects other methods, such as `Pathname#relative_path_from`.
   * Accepts file urls and converts them to paths automatically, e.g.
-    file:///foo%20bar/baz becomes '/foo/bar/baz'.
-  * Adds a Kernel level +pn+ method as a shortcut.
-  * Allows you to add paths together with the '/' operator.
+    `file:///foo%20bar/baz` becomes `'/foo/bar/baz'`.
+  * Adds a Kernel level `pn` method as a shortcut.
+  * Allows you to add paths together with the `'/'` operator.
      
 ## Method Priority
   Because there is some overlap in method names between File, Dir, and
@@ -76,9 +76,6 @@
 ## Known Issues
   On MS Windows, some methods may not work on pathnames greater than 260
   characters because of internal function limitations.
-   
-  Any issues you find should be reported on the project page at
-  https://github.com/djberg96/pathname2
 
 ## Future Plans
   Suggestions welcome.
