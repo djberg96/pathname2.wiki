@@ -47,12 +47,11 @@
   * It has sensical `to_a` and `root` instance methods.
   * It works on Windows and Unix.  The current implementation does not work
     with Windows path names very well, and not at all when it comes to UNC paths.
-  * The `Pathname#cleanpath` method works differently - it always returns a canonical pathname.  In addition, there is no special consideration for symlinks (yet), though I'm not sure it warrants it.
+  * The `Pathname#cleanpath` method works differently - it always returns a canonical pathname. In addition, there is no special consideration for symlinks (yet), though I'm not sure it warrants it.
   * The Pathname#+ method auto cleans.
-  * It uses a facade for all File and Dir methods, as well as most FileUtils
-    methods.
-  * Pathname#clean works slightly differently.  In the stdlib version,
-    `Pathname#clean("../a")` returns `"../a"`.  In this version, it returns `"a"`.
+  * It uses a facade for all File and Dir methods, as well as most FileUtils methods.
+  * Pathname#clean works slightly differently. In the stdlib version,
+    `Pathname#clean("../a")` returns `"../a"`. In this version, it returns `"a"`.
     This affects other methods, such as `Pathname#relative_path_from`.
   * Accepts file urls and converts them to paths automatically, e.g.
     `file:///foo%20bar/baz` becomes `'/foo/bar/baz'`.
