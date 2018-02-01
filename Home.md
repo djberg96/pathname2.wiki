@@ -48,7 +48,7 @@
   * It works on Windows and Unix.  The current implementation does not work
     with Windows path names very well, and not at all when it comes to UNC
     paths.
-  * The Pathname#cleanpath method works differently - it always returns
+  * The `Pathname#cleanpath` method works differently - it always returns
     a canonical pathname.  In addition, there is no special consideration
     for symlinks (yet), though I'm not sure it warrants it.
   * The Pathname#+ method auto cleans.
