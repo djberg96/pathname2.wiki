@@ -44,7 +44,7 @@
 
 ## Differences between Pathname in the standard library and this version
   * It is a subclass of String (and thus, mixes in Enumerable).
-  * It has sensical to_a and root instance methods.
+  * It has sensical `to_a` and `root` instance methods.
   * It works on Windows and Unix.  The current implementation does not work
     with Windows path names very well, and not at all when it comes to UNC
     paths.
