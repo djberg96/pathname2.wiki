@@ -38,7 +38,7 @@
 
 ## Differences between Unix and Windows
   If your pathname consists solely of `"."`, or `".."`, the return
-  value for Pathname2#clean will be different. On Win32, `"\\"` is returned,
+  value for `Pathname2#clean` will be different. On Win32, `"\\"` is returned,
   while on Unix `"."` is returned.  I consider this an extreme edge case and
   will not worry myself with it.
 
