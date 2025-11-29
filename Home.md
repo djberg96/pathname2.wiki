@@ -1,5 +1,5 @@
 ## Description
-  A drop-in replacement for the current Pathname class in the Ruby standard library.
+  An alternative for the current Pathname class in the Ruby standard library.
 
 ## Prerequisites
   * facade
@@ -15,8 +15,8 @@
   require 'pathname2'
 
   # Unix
-  path1 = Pathname.new("/foo/bar/baz")
-  path2 = Pathname.new("../zap")
+  path1 = Pathname2.new("/foo/bar/baz")
+  path2 = Pathname2.new("../zap")
 
   path1 + path2 # "/foo/bar/zap"
   path1 / path2 # "/foo/bar/zap" (same as +)
@@ -25,8 +25,8 @@
   path1.to_a    # ['foo','bar','baz']
 
   # Windows
-  path1 = Pathname.new("C:/foo/bar/baz")
-  path2 = Pathname.new("../zap")
+  path1 = Pathname2.new("C:/foo/bar/baz")
+  path2 = Pathname2.new("../zap")
 
   path1 + path2 # "C:\\foo\\bar\\zap"
   path1.root    # "C:\\"
@@ -46,10 +46,10 @@
   * It is a subclass of String (and thus, mixes in Enumerable).
   * It has sensical `to_a` and `root` instance methods.
   * It works on Windows and Unix.  The current implementation does not work with Windows path names very well, and not at all when it comes to UNC paths. (Edit: not sure if this is still true in 2018)
-  * The `Pathname#cleanpath` method works differently - it always returns a canonical pathname. In addition, there is no special consideration for symlinks (yet), though I'm not sure it warrants it.
-  * The Pathname#+ method auto cleans.
+  * The `Pathname2#cleanpath` method works differently - it always returns a canonical pathname. In addition, there is no special consideration for symlinks (yet), though I'm not sure it warrants it.
+  * The Pathname2#+ method auto cleans.
   * It uses a facade for all File and Dir methods, as well as most FileUtils methods.
-  * `Pathname#clean` works slightly differently. In the stdlib version, `Pathname#clean("../a")` returns `"../a"`. In this version, it returns `"a"`. This affects other methods, such as `Pathname#relative_path_from`.
+  * `Pathname2#clean` works slightly differently. In the stdlib version, `Pathname#clean("../a")` returns `"../a"`. In this version, it returns `"a"`. This affects other methods, such as `Pathname#relative_path_from`.
   * Accepts file urls and converts them to paths automatically, e.g.
     `file:///foo%20bar/baz` becomes `'/foo/bar/baz'`.
   * Adds a Kernel level `pn` method as a shortcut.
@@ -74,10 +74,10 @@
   Suggestions welcome.
    
 ## License
-  Apache 2.0
+  Apache-2.0
    
 ## Copyright
-  (C) 2003-2018 Daniel J. Berger
+  (C) 2003-2025 Daniel J. Berger
   All rights reserved.
 
 ## Warranty
