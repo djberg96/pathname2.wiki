@@ -11,7 +11,7 @@
   `gem install pathname2`
 
 ## Synopsis
-```
+```ruby
   require 'pathname2'
 
   # Unix
